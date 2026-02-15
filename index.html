@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast Notification Example</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/e6f4c4158e.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="buttons">
+        <button onclick="showToast(successMsg)" id="successBtn">Show Success</button>
+        <button onclick="showToast(errorMsg)" id="errorBtn">Show Error</button>
+        <button onclick="showToast(infoMsg)" id="infoBtn">Show Info</button>
+    </div>
+    <div id="toastBox">
+
+    </div>
+    <script>
+        let toastBox = document.getElementById('toastBox');
+         let successMsg="<i class=\"fa-solid fa-circle-check\"></i> Success: Operation completed successfully!";
+            let errorMsg="<i class=\"fa-solid fa-circle-xmark\"></i> Error: Operation failed!";
+            let infoMsg="<i class=\"fa-solid fa-circle-info\"></i> Info: Please check the details.";
+        function showToast(msg){
+            const toastBox = document.getElementById('toastBox');
+           
+            const toast = document.createElement('div');
+            toast.classList.add('toast');
+            toast.innerHTML = msg;
+            toastBox.appendChild(toast);
+            if(msg.includes('Success')){
+             toast.classList.add('success');
+                toast.style.color = '#4CAF50';
+            } else if(msg.includes('Error')){
+                toast.classList.add('error');
+                toast.style.color = '#f44336';
+            } else if(msg.includes('Info')){
+                toast.classList.add('info');
+                toast.style.color = '#e67e22';
+            }
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
